@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Test//Test//EN
+X-WR-CALNAME:Test Calendar with Escaped Characters
+X-WR-CALDESC:Testing escaped characters: commas\, semicolons\; and backslashes\\
+
+BEGIN:VEVENT
+UID:event1@test.com
+DTSTAMP:20251207T120000Z
+DTSTART:20251215T140000Z
+DTEND:20251215T150000Z
+SUMMARY:Meeting: Team Sync\; Project Review
+LOCATION:Room 123\, Building A\; Main Campus
+DESCRIPTION:Agenda:\n1. Project status\n2. Budget review\, Q4\n3. Next steps
+STATUS:CONFIRMED
+CREATED:20251207T120000Z
+LAST-MODIFIED:20251207T120000Z
+END:VEVENT
+
+BEGIN:VEVENT
+UID:event2@test.com
+DTSTAMP:20251207T120000Z
+DTSTART:20251216T140000Z
+DTEND:20251216T150000Z
+SUMMARY:Workshop: React\\Redux Training
+LOCATION:Conference Center\, Room 456\; Downtown Office
+DESCRIPTION:Topics:\n- State management\n- Middleware\, side effects\n- Best practices
+STATUS:CONFIRMED
+CREATED:20251207T120000Z
+LAST-MODIFIED:20251207T120000Z
+END:VEVENT
+
+BEGIN:VEVENT
+UID:event3@test.com
+DTSTAMP:20251207T120000Z
+DTSTART:20251217T140000Z
+DTEND:20251217T150000Z
+SUMMARY:Special chars test: backslash\\ comma\, semicolon\;
+LOCATION:Test\\Location\, Test\;Building
+DESCRIPTION:Line 1: First line with comma\, here\nLine 2: Second line with semicolon\; there\nLine 3: Third line with backslash\\ everywhere
+STATUS:CONFIRMED
+CREATED:20251207T120000Z
+LAST-MODIFIED:20251207T120000Z
+END:VEVENT
+
+END:VCALENDAR

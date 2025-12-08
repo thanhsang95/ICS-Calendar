@@ -1,0 +1,109 @@
+ICS Calendar Sync App - Product Requirements Document (PRD)
+Product Overview
+Product Name: ICS Auto-Sync Calendar
+Version: 1.0
+Date: December 6, 2025​
+Objective: Enable admins to manage calendar events through a web interface and generate public ICS links that users can subscribe to via native calendar apps (iOS Calendar, Google Calendar, Outlook) for automatic syncing.​
+
+Target Users & Roles
+| Role      | Responsibilities                                            | Access               |
+| --------- | ----------------------------------------------------------- | -------------------- |
+| Admin     | Upload/edit ICS files, manage events, generate public links | Web dashboard        |
+| End Users | Subscribe to public ICS link in phone calendar app          | Read-only, auto-sync |
+
+Problem Statement
+Admins need a simple way to maintain shared calendars that automatically sync to users' devices without requiring app downloads or manual updates. Users want one-click subscription via native "Add Subscribed Calendar" functionality.​
+
+Core Features
+1. Admin Dashboard
+- ICS Upload: Drag-and-drop or file picker for .ics files
+- Event Management: Table view of events with inline editing (title, start/end time, location, description)
+- CRUD Operations: Add new events, delete events, bulk actions
+- Calendar Preview: Visual calendar view using FullCalendar React
+- Publish Link: Generate unique public URL (/public/ics/[unique-id].ics) with copy-to-clipboard
+- Link Management: List all active links, revoke/regenerate​
+
+2. Public ICS API Endpoint
+GET /public/ics/[unique-id].ics
+- Returns valid iCalendar format (VCALENDAR 2.0 with VEVENTs)
+- Proper CORS headers for calendar apps
+- Cache-control: max-age=300 (5 minutes)
+- Supports iOS "Thêm lịch đăng ký", Google Calendar subscribe​
+
+3. Auto-Sync Capabilities
+- Native Behavior: Calendar apps automatically poll subscribed ICS URLs
+    iOS Calendar: Refreshes every 15 minutes
+    Google Calendar: Real-time detection of changes
+    Outlook: Automatic updates​
+- Admin Updates: Changes propagate to all subscribers within sync interval
+
+User Flows
+Admin Flow
+1. Access admin.yourapp.com
+2. Upload ICS file → Events parsed and displayed in table
+3. Edit event details inline → Preview in calendar view
+4. Click "Publish" → Receive shareable link
+5. Share link with users
+End User Flow (Phone)
+1. Open Calendar app → "Add Calendar" → "Add Subscribed Calendar"
+2. Paste ICS link → Subscribe
+3. Events appear automatically, sync every 15 minutes
+
+
+Technical Requirements
+Frontend
+
+- Framework: React 18 + Vite
+- UI: shadcn/ui + Tailwind CSS
+- Libraries: 
+  - ics (parse/generate ICS files)
+  - @fullcalendar/react (calendar preview)
+  - react-dropzone (file upload)
+  - lucide-react (icons)
+- Deployment: Vercel/Netlify
+
+Backend (Optional for MVP)
+- Node.js/Express or ASP.NET Core
+- Storage: JSON file or SQLite (events + link metadata)
+- Endpoint: /public/ics/[id] → Generate ICS on-the-fly
+- Deployment: Railway/Render
+
+
+ICS Format Compliance
+- VCALENDAR VERSION:2.0
+- Required: DTSTAMP, UID, DTSTART per VEVENT​
+- Support: SUMMARY, DESCRIPTION, LOCATION, RRULE (recurring)
+
+MVP Scope
+text
+✅ ICS upload & parsing
+✅ Event list with inline edit
+✅ Public ICS endpoint
+✅ Calendar preview
+✅ Responsive design
+✅ Link generation & copy
+❌ Authentication (add simple password)
+❌ Multiple calendars per admin
+❌ Advanced recurring rules
+❌ Timezone auto-detection
+
+Success Metrics
+- Admin: Publish link in < 2 minutes
+- User: Subscribe success rate 100% across iOS/Android/Google Calendar
+- Sync: Updates visible within 15 minutes
+- Uptime: 99.9% for public endpoints​
+
+Risks & Mitigations
+
+| Risk                   | Mitigation                                                  |
+| ---------------------- | ----------------------------------------------------------- |
+| Invalid ICS generation | Use battle-tested ics library + validation                  |
+| Sync delays            | Set proper cache headers, document expected intervals       |
+| Link abuse             | Rate limiting, optional password protection                 |
+| Timezone issues        | Store events in UTC, let calendar apps handle local display |
+
+Launch Plan
+- Deploy MVP to Vercel (frontend + static JSON)
+- Test subscription on iOS/Android/Google Calendar
+- Add basic admin password
+- Monitor sync performance
