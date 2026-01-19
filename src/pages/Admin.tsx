@@ -3,9 +3,11 @@ import {
   Download,
   AlertCircle,
   Keyboard,
+  Settings2,
 } from 'lucide-react';
 import { FileUploader } from '../components/admin/FileUploader';
 import { CalendarView } from '../components/admin/CalendarView';
+import { BulkOperationsModal } from '../components/admin/BulkOperationsModal';
 import { Button } from '../components/ui/Button';
 import { KeyboardShortcutsHelp } from '../components/ui/KeyboardShortcutsHelp';
 import { useEvents, useMetadata, useUI } from '../lib/AppContext';
@@ -19,6 +21,7 @@ export function Admin() {
   const { ui } = useUI();
   const { showToast } = useToast();
   const [showShortcutsHelp, setShowShortcutsHelp] = useState(false);
+  const [showBulkOps, setShowBulkOps] = useState(false);
 
   const handleExportICS = () => {
     try {
@@ -76,14 +79,24 @@ export function Admin() {
                 <Keyboard className="w-4 h-4" />
               </Button>
               {events.length > 0 && (
-                <Button
-                  variant="outline"
-                  onClick={handleExportICS}
-                  className="min-h-[44px]"
-                >
-                  <Download className="w-4 h-4 sm:mr-2" />
-                  <span className="hidden sm:inline">Export ICS</span>
-                </Button>
+                <>
+                  <Button
+                    variant="outline"
+                    onClick={() => setShowBulkOps(true)}
+                    className="min-h-[44px]"
+                  >
+                    <Settings2 className="w-4 h-4 sm:mr-2" />
+                    <span className="hidden sm:inline">Bulk Operations</span>
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={handleExportICS}
+                    className="min-h-[44px]"
+                  >
+                    <Download className="w-4 h-4 sm:mr-2" />
+                    <span className="hidden sm:inline">Export ICS</span>
+                  </Button>
+                </>
               )}
             </div>
           </div>
@@ -144,6 +157,12 @@ export function Admin() {
         isOpen={showShortcutsHelp}
         onClose={() => setShowShortcutsHelp(false)}
         shortcuts={shortcuts}
+      />
+
+      {/* Bulk Operations Modal */}
+      <BulkOperationsModal
+        isOpen={showBulkOps}
+        onClose={() => setShowBulkOps(false)}
       />
     </div>
   );

@@ -7,9 +7,11 @@ import {
   Clock,
   XCircle,
   Plus,
+  Settings2,
 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { EventForm } from './EventForm';
+import { BulkOperationsModal } from './BulkOperationsModal';
 import { useEvents } from '../../lib/AppContext';
 import type { CalendarEvent } from '../../types';
 
@@ -18,6 +20,7 @@ export function EventTable() {
   const [selectedEvents, setSelectedEvents] = useState<string[]>([]);
   const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [isBulkOpsOpen, setIsBulkOpsOpen] = useState(false);
   const [sortColumn, setSortColumn] = useState<'title' | 'start' | 'status'>(
     'start'
   );
@@ -153,6 +156,10 @@ export function EventTable() {
       {/* Actions bar */}
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-2">
+          <Button variant="secondary" size="sm" onClick={() => setIsBulkOpsOpen(true)}>
+            <Settings2 className="w-4 h-4 mr-2" />
+            Bulk Operations
+          </Button>
           {selectedEvents.length > 0 && (
             <Button variant="danger" size="sm" onClick={handleBulkDelete}>
               <Trash2 className="w-4 h-4 mr-2" />
@@ -289,6 +296,12 @@ export function EventTable() {
           setEditingEvent(null);
         }}
         event={editingEvent}
+      />
+
+      {/* Bulk Operations Modal */}
+      <BulkOperationsModal
+        isOpen={isBulkOpsOpen}
+        onClose={() => setIsBulkOpsOpen(false)}
       />
     </div>
   );

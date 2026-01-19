@@ -81,6 +81,7 @@ export type AppAction =
   | { type: 'UPDATE_EVENT'; payload: CalendarEvent }
   | { type: 'DELETE_EVENT'; payload: string }
   | { type: 'DELETE_EVENTS'; payload: string[] }
+  | { type: 'BULK_UPDATE_EVENTS'; payload: BulkUpdatePayload }
   | { type: 'SET_EVENTS'; payload: CalendarEvent[] }
   | { type: 'ADD_LINK'; payload: PublicLink }
   | { type: 'UPDATE_LINK'; payload: PublicLink }
@@ -126,4 +127,25 @@ export interface EventFormData {
   description?: string;
   status: EventStatus;
   color?: string;
+}
+
+/**
+ * Replace Configuration for Bulk Update
+ * Used for find-and-replace text operations
+ */
+export interface ReplaceConfig {
+  find: string;
+  replace: string;
+  fields: ('title' | 'location' | 'description')[];
+  caseSensitive: boolean;
+}
+
+/**
+ * Bulk Update Payload
+ * Contains event IDs and update configuration
+ */
+export interface BulkUpdatePayload {
+  eventIds: string[];
+  updates?: Partial<Pick<CalendarEvent, 'title' | 'location' | 'description' | 'status'>>;
+  replaceConfig?: ReplaceConfig;
 }

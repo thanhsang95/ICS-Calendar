@@ -5,7 +5,7 @@ import React, {
   useEffect,
   ReactNode,
 } from 'react';
-import type { AppState, AppAction } from '../types';
+import type { AppState, AppAction, BulkUpdatePayload } from '../types';
 import {
   appReducer,
   initialState,
@@ -90,6 +90,8 @@ export function useEvents() {
       dispatch({ type: 'DELETE_EVENT', payload: id }),
     deleteEvents: (ids: string[]) =>
       dispatch({ type: 'DELETE_EVENTS', payload: ids }),
+    bulkUpdateEvents: (payload: BulkUpdatePayload) =>
+      dispatch({ type: 'BULK_UPDATE_EVENTS', payload }),
     setEvents: (events: AppState['events']) =>
       dispatch({ type: 'SET_EVENTS', payload: events }),
   };

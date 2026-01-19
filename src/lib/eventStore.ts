@@ -73,6 +73,58 @@ export function appReducer(state: AppState, action: AppAction): AppState {
         ),
       };
 
+    case 'BULK_UPDATE_EVENTS':
+      return {
+        ...state,
+        events: state.events.map((event) => {
+          if (!action.payload.eventIds.includes(event.id)) {
+            return event;
+          }
+
+          let updatedEvent = { ...event };
+          const now = new Date().toISOString();
+
+          // Apply direct field updates (Set Value mode)
+          if (action.payload.updates) {
+            const { updates } = action.payload;
+            if (updates.title !== undefined) {
+              updatedEvent.title = updates.title;
+            }
+            if (updates.location !== undefined) {
+              updatedEvent.location = updates.location;
+            }
+            if (updates.description !== undefined) {
+              updatedEvent.description = updates.description;
+            }
+            if (updates.status !== undefined) {
+              updatedEvent.status = updates.status;
+            }
+          }
+
+          // Apply text replacement (Replace Text mode)
+          if (action.payload.replaceConfig) {
+            const { find, replace, fields, caseSensitive } = action.payload.replaceConfig;
+            const regex = new RegExp(
+              find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+              caseSensitive ? 'g' : 'gi'
+            );
+
+            if (fields.includes('title')) {
+              updatedEvent.title = updatedEvent.title.replace(regex, replace);
+            }
+            if (fields.includes('location') && updatedEvent.location) {
+              updatedEvent.location = updatedEvent.location.replace(regex, replace);
+            }
+            if (fields.includes('description') && updatedEvent.description) {
+              updatedEvent.description = updatedEvent.description.replace(regex, replace);
+            }
+          }
+
+          updatedEvent.lastModified = now;
+          return updatedEvent;
+        }),
+      };
+
     case 'SET_EVENTS':
       return {
         ...state,
